@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Player">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1012">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero" id="hero" hidden>
+  <div class="vinyl" id="vinyl"><div class="vinyl-spin"><img id="vinyl-art" alt=""><div class="vinyl-label"></div></div></div>
+  <div class="hero-text"><b id="htitle"></b><small id="hsub"></small></div>
+</section>
+<div id="lists"></div>
+<div id="loginbox" hidden><button id="login">Log in with Spotify</button></div>
+<div class="bar" id="bar" hidden>
+  <div class="now"><div><b id="ntitle">Pick something to play</b><small id="nsub"></small></div></div>
+  <button class="play" id="toggle" aria-label="Play or pause">▶</button>
+  <div class="vol"><button id="vdown" aria-label="Quieter">−</button><span id="vv">🔈</span><button id="vup" aria-label="Louder">+</button></div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
