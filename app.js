@@ -82,6 +82,28 @@
   function note(text) { $("nsub").textContent = text; }
   function img(url) { return url ? "url('" + url + "')" : ""; }
 
+  function artOf(t) { var i = (t.album && t.album.images) || t.images || []; return (i[0] || {}).url || ""; }
+  function subOf(t) {
+    if (t.type === "episode") return (t.show && t.show.name) || "";
+    if (t.type === "show") return t.publisher || "";
+    if (t.type === "playlist") return "";
+    return (t.artists || []).map(function (a) { return a.name; }).join(", ");
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[k]; a[k] = x; }
+    return a;
+  }
+
+  function showNow(t, playing) {
+    $("hero").hidden = false;
+    $("vinyl-art").src = artOf(t);
+    $("vinyl").classList.toggle("playing", playing);
+    $("htitle").textContent = t.name;
+    $("hsub").textContent = subOf(t);
+    $("ntitle").textContent = t.name;
+    $("toggle").textContent = playing ? "⏸" : "▶";
+  }
+
   function parseRef(s) {
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
