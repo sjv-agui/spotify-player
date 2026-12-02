@@ -106,6 +106,7 @@
   }
 
   function parseRef(e) {
+    if (!e) return null;
     var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
     if (m && e.art) overrides["spotify:" + m[1] + ":" + m[2]] = e.art;
@@ -136,7 +137,7 @@
         row.appendChild(b);
       });
       markActive();
-    } catch (e) { row.innerHTML = '<p class="msg">Could not load "' + esc(pl.name) + '": ' + esc(e.message) + "</p>"; }
+    } catch (e) { console.error(e); row.innerHTML = '<p class="msg">Ask a grown-up</p>'; }
   }
 
   function markActive() {
@@ -152,6 +153,7 @@
         body: JSON.stringify(item.type === "track" ? { uris: [item.uri] } : { context_uri: item.uri }),
       });
       activeUri = item.uri; markActive();
+      note("");
       showNow(item, true);
       setTimeout(sync, 1200);
     } catch (e) { fail(e); }
@@ -167,7 +169,7 @@
       if (o) $("vinyl-art").src = o;
       if (s.device) {
         vol = s.device.volume_percent;
-        if (vol > VMAX) { setVolume(VMAX); } else showVol();
+        if (vol > VMAX && s.device.supports_volume !== false) { setVolume(VMAX, s.device.id, true); } else showVol();
       }
       activeUri = s.context ? s.context.uri : s.item.uri; markActive();
     } catch (e) {}
@@ -193,12 +195,13 @@
     for (var i = 0; i < 5; i++) s += i < n ? "●" : "○";
     $("vv").textContent = s;
   }
-  async function setVolume(v) {
+  async function setVolume(v, devId, quiet) {
     vol = Math.max(0, Math.min(VMAX, v)); showVol();
     try {
-      await pickDevice();
-      await api("/me/player/volume?volume_percent=" + vol + "&device_id=" + encodeURIComponent(deviceId), { method: "PUT" });
-    } catch (e) { fail(e); }
+      if (!devId) { await pickDevice(); devId = deviceId; }
+      if (!devId) { if (!quiet) fail(new Error("no device")); return; }
+      await api("/me/player/volume?volume_percent=" + vol + "&device_id=" + encodeURIComponent(devId), { method: "PUT" });
+    } catch (e) { if (quiet) console.error(e); else fail(e); }
   }
 
   function buildSections() {
