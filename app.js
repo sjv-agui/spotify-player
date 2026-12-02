@@ -82,7 +82,8 @@
   function note(text) { $("nsub").textContent = text; }
   function img(url) { return url ? "url('" + url + "')" : ""; }
 
-  function artOf(t) { var i = (t.album && t.album.images) || t.images || []; return (i[0] || {}).url || ""; }
+  var overrides = {};
+  function artOf(t) { if (overrides[t.uri]) return overrides[t.uri]; var i = (t.album && t.album.images) || t.images || []; return (i[0] || {}).url || ""; }
   function subOf(t) {
     if (t.type === "episode") return (t.show && t.show.name) || "";
     if (t.type === "show") return t.publisher || "";
@@ -104,8 +105,10 @@
     $("toggle").textContent = playing ? "⏸" : "▶";
   }
 
-  function parseRef(s) {
+  function parseRef(e) {
+    var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
+    if (m && e.art) overrides["spotify:" + m[1] + ":" + m[2]] = e.art;
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
   }
 
@@ -160,6 +163,8 @@
       var s = await api("/me/player");
       if (!s || !s.item) return;
       showNow(s.item, s.is_playing);
+      var o = overrides[s.context ? s.context.uri : s.item.uri];
+      if (o) $("vinyl-art").src = o;
       if (s.device) {
         vol = s.device.volume_percent;
         if (vol > VMAX) { setVolume(VMAX); } else showVol();
