@@ -72,7 +72,7 @@
   async function pickDevice() {
     var d = (await api("/me/player/devices")).devices, type = myDeviceType();
     var pick = (CONFIG.DEVICE_NAME && d.find(function (x) { return x.name === CONFIG.DEVICE_NAME; })) ||
-      d.find(function (x) { return x.type === type && x.is_active; }) ||
+      d.find(function (x) { return x.is_active; }) ||
       d.find(function (x) { return x.type === type; });
     deviceId = pick ? pick.id : null;
     return pick;
@@ -173,7 +173,7 @@
     $("toggle").onclick = async function () {
       try {
         var s = await api("/me/player");
-        if (!deviceId) await pickDevice();
+        await pickDevice();
         await api(s && s.is_playing ? "/me/player/pause" + q() : "/me/player/play" + q(), { method: "PUT" });
         setTimeout(sync, 500);
       } catch (e) { fail(e); }
@@ -191,7 +191,7 @@
   async function setVolume(v) {
     vol = Math.max(0, Math.min(VMAX, v)); showVol();
     try {
-      if (!deviceId) await pickDevice();
+      await pickDevice();
       await api("/me/player/volume?volume_percent=" + vol + "&device_id=" + encodeURIComponent(deviceId), { method: "PUT" });
     } catch (e) { fail(e); }
   }

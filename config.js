@@ -24,7 +24,7 @@ const CONFIG = {
     ] },
   ],
   VOLUME_MAX_PCT: 50, // hard cap, enforced even if raised in the Spotify app
-  // Optional: force a Spotify device by name. Leave "" to play on the device that opened this page
-  // (matched by type: iPad = Tablet, iPhone = Smartphone, computer = Computer).
+  // Optional: always play on this Spotify device name. Leave "" to play where music is already playing,
+  // or, if nothing is playing, on this device (iPad = Tablet, iPhone = Smartphone, computer = Computer).
   DEVICE_NAME: "",
 };
