@@ -110,18 +110,13 @@
   }
 
   async function loadItems(entries) {
-    var refs = entries.map(parseRef).filter(Boolean), meta = {};
-    for (var type of ["album", "show", "track"]) {
-      var ids = refs.filter(function (r) { return r.type === type; }).map(function (r) { return r.id; });
-      for (var i = 0; i < ids.length; i += 20) {
-        var d = await api("/" + type + "s?ids=" + ids.slice(i, i + 20).join(",") + "&market=from_token");
-        (d[type + "s"] || []).forEach(function (o) { if (o) meta[o.uri] = o; });
-      }
-    }
-    for (var r of refs.filter(function (x) { return x.type === "playlist"; })) {
-      try { var p = await api("/playlists/" + r.id); meta[p.uri] = p; } catch (e) {}
-    }
-    return refs.map(function (r) { return meta[r.uri]; }).filter(Boolean);
+    var refs = entries.map(parseRef).filter(Boolean), firstErr = null;
+    var out = await Promise.all(refs.map(function (r) {
+      return api("/" + r.type + "s/" + r.id + "?market=from_token").catch(function (e) { firstErr = firstErr || e; return null; });
+    }));
+    out = out.filter(Boolean);
+    if (!out.length && firstErr) throw firstErr;
+    return out;
   }
 
   async function buildRow(pl, row) {
