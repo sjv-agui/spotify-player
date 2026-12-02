@@ -82,44 +82,37 @@
   function note(text) { $("nsub").textContent = text; }
   function img(url) { return url ? "url('" + url + "')" : ""; }
 
-  async function loadItems(id) {
-    var items = [], path = "/playlists/" + id + "/tracks?limit=100&additional_types=track,episode";
-    while (path) {
-      var data = await api(path);
-      items = items.concat(data.items);
-      path = data.next ? data.next.replace(API, "") : null;
+  function parseRef(s) {
+    var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
+    return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
+  }
+
+  async function loadItems(entries) {
+    var refs = entries.map(parseRef).filter(Boolean), meta = {};
+    for (var type of ["album", "show", "track"]) {
+      var ids = refs.filter(function (r) { return r.type === type; }).map(function (r) { return r.id; });
+      for (var i = 0; i < ids.length; i += 20) {
+        var d = await api("/" + type + "s?ids=" + ids.slice(i, i + 20).join(",") + "&market=from_token");
+        (d[type + "s"] || []).forEach(function (o) { if (o) meta[o.uri] = o; });
+      }
     }
-    return items.map(function (it) { return it.track; }).filter(Boolean);
-  }
-
-  function artOf(t) { var i = (t.album && t.album.images) || t.images || []; return (i[0] || {}).url || ""; }
-  function subOf(t) { return t.type === "episode" ? ((t.show && t.show.name) || "") : (t.artists || []).map(function (a) { return a.name; }).join(", "); }
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[k]; a[k] = x; }
-    return a;
-  }
-
-  function showNow(t, playing) {
-    $("hero").hidden = false;
-    $("vinyl-art").src = artOf(t);
-    $("vinyl").classList.toggle("playing", playing);
-    $("htitle").textContent = t.name;
-    $("hsub").textContent = subOf(t);
-    $("ntitle").textContent = t.name;
-    $("toggle").textContent = playing ? "⏸" : "▶";
+    for (var r of refs.filter(function (x) { return x.type === "playlist"; })) {
+      try { var p = await api("/playlists/" + r.id); meta[p.uri] = p; } catch (e) {}
+    }
+    return refs.map(function (r) { return meta[r.uri]; }).filter(Boolean);
   }
 
   async function buildRow(pl, row) {
     row.innerHTML = '<p class="msg">Loading…</p>';
     try {
-      var tracks = await loadItems(pl.id);
+      var items = shuffle(await loadItems(pl.items));
       row.innerHTML = "";
-      if (!tracks.length) row.innerHTML = '<p class="msg">This playlist is empty.</p>';
-      shuffle(tracks).forEach(function (t) {
+      if (!items.length) row.innerHTML = '<p class="msg">Nothing here yet.</p>';
+      items.forEach(function (t) {
         var b = document.createElement("button"); b.className = "card"; b.dataset.uri = t.uri;
         b.innerHTML = '<div class="art" style="background-image:' + img(artOf(t)) + '"></div>' +
           '<div class="meta"><b>' + esc(t.name) + "</b><small>" + esc(subOf(t)) + "</small></div>";
-        b.onclick = function () { play(pl.id, t, b); };
+        b.onclick = function () { play(t); };
         row.appendChild(b);
       });
       markActive();
@@ -130,16 +123,16 @@
     document.querySelectorAll(".card").forEach(function (c) { c.classList.toggle("active", c.dataset.uri === activeUri); });
   }
 
-  async function play(playlistId, track, el) {
+  async function play(item) {
     try {
       var dev = await pickDevice();
       if (!dev) { note("Ask a grown-up"); return; }
       await api("/me/player/play?device_id=" + encodeURIComponent(dev.id), {
         method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ context_uri: "spotify:playlist:" + playlistId, offset: { uri: track.uri } }),
+        body: JSON.stringify(item.type === "track" ? { uris: [item.uri] } : { context_uri: item.uri }),
       });
-      activeUri = track.uri; markActive();
-      showNow(track, true);
+      activeUri = item.uri; markActive();
+      showNow(item, true);
       setTimeout(sync, 1200);
     } catch (e) { fail(e); }
   }
@@ -154,7 +147,7 @@
         vol = s.device.volume_percent;
         if (vol > VMAX) { setVolume(VMAX); } else showVol();
       }
-      activeUri = s.item.uri; markActive();
+      activeUri = s.context ? s.context.uri : s.item.uri; markActive();
     } catch (e) {}
   }
 
@@ -188,7 +181,7 @@
 
   function buildSections() {
     var lists = $("lists");
-    CONFIG.PLAYLISTS.forEach(function (pl) {
+    CONFIG.SECTIONS.forEach(function (pl) {
       var h = document.createElement("h2"); h.textContent = pl.name;
       var row = document.createElement("div"); row.className = "row";
       lists.appendChild(h); lists.appendChild(row);
