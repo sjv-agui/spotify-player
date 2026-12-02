@@ -6,25 +6,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Player">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1012">
+<meta name="theme-color" content="#1a4b97">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <title>Player</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<section class="hero" id="hero" hidden>
-  <div class="vinyl" id="vinyl"><div class="vinyl-spin"><img id="vinyl-art" alt=""><div class="vinyl-label"></div></div></div>
-  <div class="hero-text"><b id="htitle"></b><small id="hsub"></small></div>
-</section>
-<div id="lists"></div>
-<div id="loginbox" hidden><button id="login">Log in with Spotify</button></div>
-<div class="bar" id="bar" hidden>
-  <div class="now"><div><b id="ntitle">Pick something to play</b><small id="nsub"></small></div></div>
-  <button class="play" id="toggle" aria-label="Play or pause">▶</button>
-  <div class="vol"><button id="vdown" aria-label="Quieter">−</button><span id="vv">🔈</span><button id="vup" aria-label="Louder">+</button></div>
-</div>
-<script src="config.js"></script>
-<script src="app.js"></script>
+
+<aside class="left tex">
+  <button class="reset" id="reset" aria-label="Hold 5 seconds to reshuffle">🔀</button>
+  <div class="disc" id="disc"><div class="spin"><div class="cover" id="cover"><i>🎵</i></div></div><div class="hole"></div></div>
+  <button class="play" id="pp" aria-label="Play or pause">▶&#xFE0E;</button>
+  <div class="vol"><button id="vd" aria-label="Quieter">−</button><div class="bars" id="bars"></div><button id="vu" aria-label="Louder">+</button></div>
+  <div class="msg" id="msg"></div>
+</aside>
+
+<main class="wall" id="wall"></main>
+
+<div class="loginbox tex" id="loginbox" hidden><button id="login">Log in with Spotify</button></div>
+
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

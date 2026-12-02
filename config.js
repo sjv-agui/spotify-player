@@ -8,7 +8,7 @@ const CONFIG = {
   // To use your own picture instead of Spotify's cover: { link: "...", art: "covers/your-image.png" }
   // (put the image file in the covers/ folder).
   SECTIONS: [
-    { name: "🎤 Jamming", items: [
+    { icon: "🎤", items: [
       "spotify:album:5hAzyMtkGt0tVJakWywJfC", // Fantus Musikantus
       "spotify:album:3MlMn982EMpXe0vQ7KMMyQ", // Er det morgen nå?
       "spotify:album:5tj54RNIPRu5HkzONU5w6v", // Babblarna
@@ -22,7 +22,7 @@ const CONFIG = {
       "spotify:playlist:4G15fCEgq6QsQy2XxxuqtT", // Barnes Julesanger
       "spotify:playlist:4u8BmY61GuVfPDNPNgphqW", // Børste (Dansk)
     ] },
-    { name: "📻 Stories", items: [
+    { icon: "📻", items: [
       "spotify:album:1MlmnrYpo1uRN7PtB8mUlN", // Klatremus Og De Andre Dyrene I Hakkebakkeskogen
       "spotify:album:0M00EgdTpLLNU31w5sMo1S", // Folk Og Røvere I Kardemomme By
       "spotify:album:1LQSjSklFoVHQEX4q2Hy0L", // Mikkel Rev
