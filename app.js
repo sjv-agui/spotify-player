@@ -269,14 +269,32 @@
     wireReset();
   }
 
+  function shareLink() {
+    var r = store.get("refresh");
+    if (!r) return;
+    var box = document.createElement("textarea");
+    box.readOnly = true;
+    box.value = location.origin + location.pathname + "#t=" + r;
+    box.style.cssText = "position:fixed;left:10px;right:10px;bottom:10px;height:90px;z-index:200;font-size:14px";
+    box.onclick = function () { box.select(); };
+    document.body.appendChild(box);
+    box.select();
+  }
+
   async function main() {
     $("login").onclick = login;
+    var m = /^#t=([A-Za-z0-9_\-]+)$/.exec(location.hash);
+    if (m) {
+      store.set("refresh", m[1]);
+      history.replaceState(null, "", location.pathname);
+    }
     var code = new URLSearchParams(location.search).get("code");
     if (code) {
       await tokenRequest({ grant_type: "authorization_code", code: code, redirect_uri: CONFIG.REDIRECT_URI, code_verifier: store.get("verifier") });
       history.replaceState(null, "", location.pathname);
     }
     if (!(await accessToken())) { $("loginbox").hidden = false; return; }
+    if (location.hash === "#share") shareLink();
     wireControls(); showVol(); renderPlaceholders();
     loaded = await Promise.all(CONFIG.SECTIONS.map(function (s) {
       return loadItems(s.items).then(function (items) { return { icon: s.icon, items: items }; },
