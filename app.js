@@ -115,7 +115,7 @@
     if (!e) return null;
     var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|episode|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
-    if (m && e.art) overrides["spotify:" + m[1] + ":" + m[2]] = CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.art;
+    if (m && e.cover && e.cover.source === "custom" && e.cover.image) overrides["spotify:" + m[1] + ":" + m[2]] = CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.cover.image;
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
   }
 
