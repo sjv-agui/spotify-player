@@ -6,7 +6,9 @@
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var useGH = false;
   function api(m, u, b) {
+    if (useGH) return window.GHBackend.call(m, u, b);
     return fetch(u, { method: m, headers: b ? { "Content-Type": "application/json" } : {}, body: b ? JSON.stringify(b) : undefined }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (t) { if (!r.ok) throw new Error(t.error || r.status); return t; });
     });
@@ -244,8 +246,33 @@
   $("#publish").onclick = publish; $("#discard").onclick = discard; $("#undo").onclick = undo;
   window.addEventListener("beforeunload", function () { if (saveT) { clearTimeout(saveT); navigator.sendBeacon && 0; } });
 
-  Promise.all([api("GET", "/api/live"), api("GET", "/api/draft"), api("GET", "/api/history"), api("GET", "/api/config")]).then(function (r) {
-    live = r[0]; draft = r[1]; histCount = r[2].count; cfg = r[3]; render();
-    allItems(draft).forEach(function (i) { lookup(i, false); });
-  }).catch(function (e) { $("#status").textContent = "Start the admin server: node admin/server.js (" + e.message + ")"; });
+  function load() {
+    return Promise.all([api("GET", "/api/live"), api("GET", "/api/draft"), api("GET", "/api/history"), api("GET", "/api/config")]).then(function (r) {
+      live = r[0]; draft = r[1]; histCount = r[2].count; cfg = r[3];
+      $("#login").hidden = true; $("#logout").hidden = !useGH; render();
+      allItems(draft).forEach(function (i) { lookup(i, false); });
+    });
+  }
+  function showLogin(msg) {
+    $("#login").hidden = false; $("#logout").hidden = true;
+    $("#lerr").textContent = msg || ""; $("#status").textContent = "Logged out";
+    $("#sheet").innerHTML = ""; $("#publish").disabled = $("#discard").disabled = $("#undo").disabled = true;
+  }
+  $("#lgo").onclick = function () {
+    var t = $("#ltok").value.trim(); if (!t) { $("#lerr").textContent = "Paste your token first."; return; }
+    $("#lgo").disabled = true; $("#lerr").textContent = "Checking…";
+    window.GHBackend.login(t).then(function () { $("#ltok").value = ""; return load(); })
+      .catch(function (e) { $("#lerr").textContent = e.message; }).then(function () { $("#lgo").disabled = false; });
+  };
+  $("#ltok").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#lgo").click(); });
+  $("#logout").onclick = function () { window.GHBackend.logout(); showLogin(); };
+
+  // Local admin server answering? use it. Otherwise (the hosted page) log in with a GitHub token.
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  (local ? fetch("/api/config") : Promise.reject()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (typeof j.github !== "boolean") throw 0; return load(); })
+    .catch(function () {
+      useGH = true;
+      if (window.GHBackend.loggedIn()) load().catch(function (e) { window.GHBackend.logout(); showLogin(e.message); });
+      else showLogin();
+    });
 })();

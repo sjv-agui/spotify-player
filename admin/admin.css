@@ -39,3 +39,13 @@ main { max-width:980px; margin:0 auto 80px; padding:0 8px; }
 }
 
 .row .pin { filter:grayscale(1); opacity:.35; } .row .pin.on { filter:none; opacity:1; background:#fff1c9; border-radius:8px; }
+
+.login { position:fixed; inset:0; z-index:50; background:#f3f4f7; display:flex; align-items:center; justify-content:center; padding:16px; }
+.login[hidden] { display:none; }
+.login .box { max-width:440px; width:100%; box-shadow:0 8px 30px rgba(0,0,0,.12); }
+.login h2 { margin:0 0 6px; } .login p { color:#6b7280; margin:0 0 12px; font-size:14px; }
+.login input { width:100%; padding:12px; border:1px solid #cfd3dc; border-radius:8px; font:inherit; }
+.login .lerr { color:#b91c1c; min-height:20px; font-size:13px; margin:6px 0; }
+.login button.go { width:100%; padding:12px; }
+.login details { margin-top:14px; font-size:14px; } .login summary { cursor:pointer; color:#1a4b97; font-weight:600; }
+.login ol { padding-left:20px; line-height:1.5; } .login a { color:#1a4b97; }
