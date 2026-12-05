@@ -30,6 +30,10 @@ body { background:var(--black); color:var(--cream); font-family:-apple-system,sy
 .vol { margin-top:28px; display:flex; align-items:center; justify-content:center; }
 .vol > * { margin:0 7px; }
 .vol button { width:68px; height:68px; border-radius:50%; border:0; background:var(--black); color:var(--cream); font-size:36px; font-weight:800; }
+.play, .vol button, .reset { display:flex; align-items:center; justify-content:center; padding:0; line-height:1; }
+.play svg { width:46px; height:46px; fill:currentColor; }
+.vol button svg { width:34px; height:34px; fill:currentColor; }
+.badge svg { width:55%; height:55%; fill:currentColor; }
 .play:active, .vol button:active { -webkit-transform:scale(.95); transform:scale(.95); }
 .bars { display:flex; align-items:flex-end; height:44px; }
 .bars i { width:13px; margin-left:6px; border-radius:4px; background:#0a2a5c; }

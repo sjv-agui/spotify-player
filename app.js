@@ -62,7 +62,9 @@
   var deviceId = null, activeUri = null, playing = false, vol = 30, loaded = [];
   var VMAX = CONFIG.VOLUME_MAX_PCT || 50;
   var overrides = {};
-  var BADGE = { track: "♪", album: "💿", playlist: "💿", show: "🎙", episode: "🎙" };
+  var BADGE = { track: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v10.3A3.5 3.5 0 1 0 12 17.5V8h5V4z"/></svg>', album: "💿", playlist: "💿", show: "🎙", episode: "🎙" };
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
   var CLS = ["jam", "story"];
 
   function myDeviceType() {
@@ -153,7 +155,7 @@
     b.dataset.uri = t.uri;
     b.setAttribute("role", "button"); b.setAttribute("aria-label", t.name);
     b.style.backgroundImage = bg(artOf(t));
-    b.innerHTML = '<span class="badge">' + (BADGE[t.type] || "♪") + "</span>";
+    b.innerHTML = '<span class="badge">' + (BADGE[t.type] || BADGE.track) + "</span>";
     b.onclick = function () { choose(t); };
     return b;
   }
@@ -182,7 +184,7 @@
     var c = $("cover");
     if (art) { c.innerHTML = ""; c.style.backgroundImage = bg(art); }
     $("disc").classList.toggle("playing", isPlaying);
-    $("pp").textContent = isPlaying ? "⏸\uFE0E" : "▶\uFE0E";
+    $("pp").innerHTML = isPlaying ? PAUSE : PLAY;
   }
 
   async function choose(t) {
