@@ -2,12 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Player · Parents</title>
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="icon" type="image/svg+xml" href="../favicon-8bit.svg">
+<link rel="stylesheet" href="admin.css?v=3">
 </head><body>
 <header>
   <h1>Player <small>Parents</small></h1>
   <span id="status">Loading…</span>
   <span class="sp"></span>
+  <button id="logout" class="ghost" hidden>Log out</button>
   <a id="preview" href="../?draft=1" target="_blank">Preview</a>
   <button id="undo" class="ghost">Undo last publish</button>
   <button id="discard" class="ghost" disabled>Discard</button>
@@ -15,10 +17,25 @@
 </header>
 <div class="hint">Drag ⠿ to reorder or move between shelves · paste a Spotify link to add · click a title to rename · click a picture to change it · 📌 keeps a card on the shelf after it is picked</div>
 <main id="sheet"></main>
+<div id="login" class="login" hidden><div class="box">
+  <h2>Parents login</h2>
+  <p>Paste your GitHub token to edit and publish the player's content. It stays in this browser only.</p>
+  <input id="ltok" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div id="lerr" class="lerr"></div>
+  <button id="lgo" class="go">Log in</button>
+  <details><summary>How do I get a token?</summary><ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (sign in as the repo owner).</li>
+    <li>Name it "Player admin". Pick an expiry.</li>
+    <li>Repository access → <b>Only select repositories</b> → <b>spotify-player</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+    <li>Generate token, copy it, paste it above.</li>
+  </ol><p>Lost or shared it? Delete it on that same GitHub page.</p></details>
+</div></div>
 <div id="pop" class="pop" hidden></div>
 <div id="modal" class="modal" hidden><div class="box"><div id="mbody"></div><div class="btns"><button id="mno" class="ghost">Cancel</button><button id="myes" class="go">OK</button></div></div></div>
 <div id="toast" class="toast" hidden></div>
 <input type="file" id="file" accept="image/*" hidden>
 <script src="../config.js"></script>
-<script src="admin.js?v=2"></script>
+<script src="backend-github.js?v=1"></script>
+<script src="admin.js?v=4"></script>
 </body></html>

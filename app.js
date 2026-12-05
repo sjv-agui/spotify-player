@@ -335,7 +335,10 @@
     if (location.hash === "#share") shareLink();
     wireControls(); showVol();
     var content = null;
-    if (/[?&]draft=1/.test(location.search)) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }  // parent preview (admin server only)
+    if (/[?&]draft=1/.test(location.search)) {  // parent preview: draft saved by the admin page (same browser) or the local admin server
+      try { content = JSON.parse(store.get("admin_draft") || "null"); } catch (e) {}
+      if (!content) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }
+    }
     if (!content) content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
     var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
     renderPlaceholders(sections);
