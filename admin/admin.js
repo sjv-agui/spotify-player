@@ -2,7 +2,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var RX = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|episode|track|playlist)[:\/]([A-Za-z0-9]+)/;
   var ICON = { track: "🎵", album: "💿", playlist: "💿", show: "🎙", episode: "🎙" };
-  var live, draft, thumbs = {}, saveT = null, histCount = 0;
+  var cfg = {}, live, draft, thumbs = {}, saveT = null, histCount = 0;
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -200,10 +200,10 @@
     d.edited.forEach(function (id) { li.push("Changed: " + esc(title(id))); });
     d.moved.forEach(function (id) { li.push("Moved: " + esc(title(id))); });
     d.reordered.forEach(function (sid) { li.push("Reordered shelf " + esc(sid)); });
-    ask("<b>Publish to the player?</b><ul><li>" + li.join("</li><li>") + "</li></ul>", "Publish").then(function (y) {
+    ask("<b>Publish to the player?</b>" + (cfg.github ? "<div>Commits to " + esc(cfg.repo) + " (" + esc(cfg.branch) + ")</div>" : "<div>Saves locally only (GitHub not set up).</div>") + "<ul><li>" + li.join("</li><li>") + "</li></ul>", "Publish").then(function (y) {
       if (!y) return;
       $("#publish").disabled = true;
-      api("POST", "/api/publish", draft).then(function (c) { live = c; draft = clone(c); histCount++; render(); toast("Published. The player will show it next time it opens."); })
+      api("POST", "/api/publish", draft).then(function (c) { live = c; draft = clone(c); histCount++; render(); toast(cfg.github ? "Published to GitHub. Live once your site redeploys (about a minute)." : "Published locally. Not on GitHub yet."); })
         .catch(function (e) { render(); toast("Not published: " + e.message); });
     });
   }
@@ -242,8 +242,8 @@
   $("#publish").onclick = publish; $("#discard").onclick = discard; $("#undo").onclick = undo;
   window.addEventListener("beforeunload", function () { if (saveT) { clearTimeout(saveT); navigator.sendBeacon && 0; } });
 
-  Promise.all([api("GET", "/api/live"), api("GET", "/api/draft"), api("GET", "/api/history")]).then(function (r) {
-    live = r[0]; draft = r[1]; histCount = r[2].count; render();
+  Promise.all([api("GET", "/api/live"), api("GET", "/api/draft"), api("GET", "/api/history"), api("GET", "/api/config")]).then(function (r) {
+    live = r[0]; draft = r[1]; histCount = r[2].count; cfg = r[3]; render();
     allItems(draft).forEach(function (i) { lookup(i, false); });
   }).catch(function (e) { $("#status").textContent = "Start the admin server: node admin/server.js (" + e.message + ")"; });
 })();
