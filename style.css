@@ -1,5 +1,5 @@
 :root { --blue:#1a4b97; --black:#050607; --cream:#e9e6d3; --oak:#c98f55; --c:min(27vh,23vw); }
-* { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+* { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
 html, body { height:100%; }
 body { background:var(--black); color:var(--cream); font-family:-apple-system,system-ui,"Helvetica Neue",sans-serif; display:flex; overflow:hidden; }
 
