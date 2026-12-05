@@ -292,7 +292,8 @@
       (function tick() {
         if (!on) return;
         var p = Math.min(1, (Date.now() - t0) / HOLD); ring(p);
-        if (p >= 1) { cancel(); store.set(countKey(), String(Number(store.get(countKey()) || 0) + 1)); played = {}; savePlayed(); renderShelves(); return; }
+        if (p >= 1) { cancel(); store.set(countKey(), String(Number(store.get(countKey()) || 0) + 1)); played = {}; savePlayed();
+          loadContent(false).then(renderShelves, function () { renderShelves(); }); return; }
         raf = requestAnimationFrame(tick);
       })();
     });
@@ -319,6 +320,25 @@
     box.select();
   }
 
+  // Fetch the published content and load every card from Spotify. Pins/covers come from content.json,
+  // so they are rebuilt here and never depend on what was hidden during playback.
+  async function loadContent(placeholders) {
+    var content = null;
+    if (/[?&]draft=1/.test(location.search)) {  // parent preview: draft saved by the admin page (same browser) or the local admin server
+      try { content = JSON.parse(store.get("admin_draft") || "null"); } catch (e) {}
+      if (!content) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }
+    }
+    if (!content) content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
+    var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
+    if (placeholders) renderPlaceholders(sections);
+    keep = {}; overrides = {};
+    loaded = await Promise.all(sections.map(function (s) {
+      var entries = (s.items || []).filter(function (i) { return i.enabled !== false; });
+      return loadItems(entries).then(function (items) { return { icon: s.icon, items: items }; },
+        function (e) { fail(e); return { icon: s.icon, items: [] }; });
+    }));
+  }
+
   async function main() {
     $("login").onclick = login;
     var m = /^#t=([A-Za-z0-9_\-]+)$/.exec(location.hash);
@@ -334,19 +354,7 @@
     if (!(await accessToken())) { $("loginbox").hidden = false; return; }
     if (location.hash === "#share") shareLink();
     wireControls(); showVol();
-    var content = null;
-    if (/[?&]draft=1/.test(location.search)) {  // parent preview: draft saved by the admin page (same browser) or the local admin server
-      try { content = JSON.parse(store.get("admin_draft") || "null"); } catch (e) {}
-      if (!content) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }
-    }
-    if (!content) content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
-    var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
-    renderPlaceholders(sections);
-    loaded = await Promise.all(sections.map(function (s) {
-      var entries = (s.items || []).filter(function (i) { return i.enabled !== false; });
-      return loadItems(entries).then(function (items) { return { icon: s.icon, items: items }; },
-        function (e) { fail(e); return { icon: s.icon, items: [] }; });
-    }));
+    await loadContent(true);
     if (allPlayed()) { played = {}; savePlayed(); }
     renderShelves();
     sync();
