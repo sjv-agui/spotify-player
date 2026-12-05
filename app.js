@@ -62,7 +62,9 @@
   var deviceId = null, activeUri = null, playing = false, vol = 30, loaded = [];
   var VMAX = CONFIG.VOLUME_MAX_PCT || 50;
   var overrides = {};
-  var BADGE = { track: "♪", album: "💿", playlist: "💿", show: "🎙", episode: "🎙" };
+  var BADGE = { track: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v10.3A3.5 3.5 0 1 0 12 17.5V8h5V4z"/></svg>', album: "💿", playlist: "💿", show: "🎙", episode: "🎙" };
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
   var CLS = ["jam", "story"];
 
   function myDeviceType() {
@@ -113,7 +115,7 @@
     if (!e) return null;
     var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|episode|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
-    if (m && e.art) overrides["spotify:" + m[1] + ":" + m[2]] = e.art;
+    if (m && e.cover && e.cover.source === "custom" && (e.cover.upload || e.cover.image)) overrides["spotify:" + m[1] + ":" + m[2]] = e.cover.upload || CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.cover.image;
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
   }
 
@@ -153,7 +155,7 @@
     b.dataset.uri = t.uri;
     b.setAttribute("role", "button"); b.setAttribute("aria-label", t.name);
     b.style.backgroundImage = bg(artOf(t));
-    b.innerHTML = '<span class="badge">' + (BADGE[t.type] || "♪") + "</span>";
+    b.innerHTML = '<span class="badge">' + (BADGE[t.type] || BADGE.track) + "</span>";
     b.onclick = function () { choose(t); };
     return b;
   }
@@ -182,7 +184,7 @@
     var c = $("cover");
     if (art) { c.innerHTML = ""; c.style.backgroundImage = bg(art); }
     $("disc").classList.toggle("playing", isPlaying);
-    $("pp").textContent = isPlaying ? "⏸\uFE0E" : "▶\uFE0E";
+    $("pp").innerHTML = isPlaying ? PAUSE : PLAY;
   }
 
   async function choose(t) {
@@ -296,8 +298,13 @@
     if (!(await accessToken())) { $("loginbox").hidden = false; return; }
     if (location.hash === "#share") shareLink();
     wireControls(); showVol(); renderPlaceholders();
-    loaded = await Promise.all(CONFIG.SECTIONS.map(function (s) {
-      return loadItems(s.items).then(function (items) { return { icon: s.icon, items: items }; },
+    var content = null;
+    if (/[?&]draft=1/.test(location.search)) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }  // parent preview (admin server only)
+    if (!content) content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
+    var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
+    loaded = await Promise.all(sections.map(function (s) {
+      var entries = (s.items || []).filter(function (i) { return i.enabled !== false; });
+      return loadItems(entries).then(function (items) { return { icon: s.icon, items: items }; },
         function (e) { fail(e); return { icon: s.icon, items: [] }; });
     }));
     renderShelves();

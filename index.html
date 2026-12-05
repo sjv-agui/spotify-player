@@ -10,15 +10,15 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
 <title>Player</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
 <aside class="left tex">
   <button class="reset" id="reset" aria-label="Hold 5 seconds to reshuffle">🔀</button>
   <div class="disc" id="disc"><div class="spin"><div class="cover" id="cover"><i>🎵</i></div></div><div class="hole"></div></div>
-  <button class="play" id="pp" aria-label="Play or pause">▶&#xFE0E;</button>
-  <div class="vol"><button id="vd" aria-label="Quieter">−</button><div class="bars" id="bars"></div><button id="vu" aria-label="Louder">+</button></div>
+  <button class="play" id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg></button>
+  <div class="vol"><button id="vd" aria-label="Quieter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="3" rx="1.5"/></svg></button><div class="bars" id="bars"></div><button id="vu" aria-label="Louder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="3" rx="1.5"/><rect x="10.5" y="5" width="3" height="14" rx="1.5"/></svg></button></div>
   <div class="msg" id="msg"></div>
 </aside>
 
@@ -26,7 +26,7 @@
 
 <div class="loginbox tex" id="loginbox" hidden><button id="login">Log in with Spotify</button></div>
 
-<script src="config.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

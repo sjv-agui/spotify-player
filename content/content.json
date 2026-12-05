@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "sections": [
+    {
+      "id": "songs",
+      "title": "Songs",
+      "icon": "🎤",
+      "enabled": true,
+      "items": [
+        {
+          "id": "fantus-musikantus",
+          "title": "Fantus Musikantus",
+          "link": "spotify:album:5hAzyMtkGt0tVJakWywJfC",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "er-det-morgen-na",
+          "title": "Er det morgen nå?",
+          "link": "spotify:album:3MlMn982EMpXe0vQ7KMMyQ",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "babblarna",
+          "title": "Babblarna",
+          "link": "spotify:album:5tj54RNIPRu5HkzONU5w6v",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "avslappende-barnemusikk",
+          "title": "Avslappende Barnemusikk",
+          "link": "spotify:album:4PMR8NCIgmXFiSgyRXufMP",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "mga-awiting-pambata-vol-1",
+          "title": "Mga Awiting Pambata Vol. 1",
+          "link": "spotify:album:3Q7Xt37i2qYYv0wuuYYXbZ",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "sing",
+          "title": "Sing",
+          "link": "spotify:album:6NZyVOko5Xp9bJbQuRhBfP",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "fantorangen-s-sanger",
+          "title": "Fantorangen's sanger",
+          "link": "spotify:album:7Bfnrcsz5I84tfyKSl2iBl",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "perlas-abc-sangen",
+          "title": "Perlas ABC-sangen",
+          "link": "spotify:track:1wuyEkUAguBxC1DD6T1Zc0",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "tallkuber-engelsk",
+          "title": "Tallkuber (Engelsk)",
+          "link": "spotify:playlist:7r3vMnw3QG5i7sPIt5R2kl",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "ash-songs-ash-songs-from-sing",
+          "title": "ASH SONGS (Ash Songs from Sing)",
+          "link": "spotify:playlist:0RmuZlbdGZubahOCDevfbU",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "barnes-julesanger",
+          "title": "Barnes Julesanger",
+          "link": "spotify:playlist:4G15fCEgq6QsQy2XxxuqtT",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "borste-dansk",
+          "title": "Børste (Dansk)",
+          "link": "spotify:playlist:4u8BmY61GuVfPDNPNgphqW",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "title": "Stories",
+      "icon": "📻",
+      "enabled": true,
+      "items": [
+        {
+          "id": "klatremus-og-de-andre-dyrene-i-hakkebakkeskogen",
+          "title": "Klatremus Og De Andre Dyrene I Hakkebakkeskogen",
+          "link": "spotify:album:1MlmnrYpo1uRN7PtB8mUlN",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "folk-og-rovere-i-kardemomme-by",
+          "title": "Folk Og Røvere I Kardemomme By",
+          "link": "spotify:album:0M00EgdTpLLNU31w5sMo1S",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "mikkel-rev",
+          "title": "Mikkel Rev",
+          "link": "spotify:album:1LQSjSklFoVHQEX4q2Hy0L",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "de-tre-sma-grisene",
+          "title": "De Tre Små Grisene",
+          "link": "spotify:track:16VQGCWwEwVAEoK2Qxzx7i",
+          "cover": {
+            "source": "custom",
+            "image": "covers/de-tre-sma-grisene.png"
+          },
+          "enabled": true
+        },
+        {
+          "id": "eventyret-om-pannekake",
+          "title": "Eventyret om Pannekake",
+          "link": "spotify:track:0wdkbeNfFNzYQogOCdBRHj",
+          "cover": {
+            "source": "custom",
+            "image": "covers/eventyret-om-pannekake.webp"
+          },
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}
