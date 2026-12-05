@@ -8,17 +8,6 @@
       "enabled": true,
       "items": [
         {
-          "id": "barnes-julesanger",
-          "title": "Barnes Julesanger",
-          "link": "spotify:playlist:4G15fCEgq6QsQy2XxxuqtT",
-          "cover": {
-            "source": "spotify",
-            "image": null
-          },
-          "enabled": true,
-          "keepVisible": true
-        },
-        {
           "id": "fantus-musikantus",
           "title": "Fantus Musikantus",
           "link": "spotify:album:5hAzyMtkGt0tVJakWywJfC",
@@ -27,17 +16,6 @@
             "image": null
           },
           "enabled": true
-        },
-        {
-          "id": "sing",
-          "title": "Sing",
-          "link": "spotify:album:6NZyVOko5Xp9bJbQuRhBfP",
-          "cover": {
-            "source": "spotify",
-            "image": null
-          },
-          "enabled": true,
-          "keepVisible": true
         },
         {
           "id": "er-det-morgen-na",
@@ -82,6 +60,16 @@
           "keepVisible": true
         },
         {
+          "id": "sing",
+          "title": "Sing",
+          "link": "spotify:album:6NZyVOko5Xp9bJbQuRhBfP",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
           "id": "fantorangen-s-sanger",
           "title": "Fantorangen's sanger",
           "link": "spotify:album:7Bfnrcsz5I84tfyKSl2iBl",
@@ -122,9 +110,40 @@
           "enabled": true
         },
         {
+          "id": "barnes-julesanger",
+          "title": "Barnes Julesanger",
+          "link": "spotify:playlist:4G15fCEgq6QsQy2XxxuqtT",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true,
+          "keepVisible": true
+        },
+        {
           "id": "borste-dansk",
           "title": "Børste (Dansk)",
           "link": "spotify:playlist:4u8BmY61GuVfPDNPNgphqW",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "playlist-4cxafm",
+          "title": "Lion King Broadway Musical",
+          "link": "spotify:playlist:4cxAFMyuOi5riAyU2Jyp3c",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true
+        },
+        {
+          "id": "playlist-6hd61s",
+          "title": "THE LITTLE MERMAID Broadway Musical with Instrumental",
+          "link": "spotify:playlist:6hD61seYzq2nG7iD2rSk8i",
           "cover": {
             "source": "spotify",
             "image": null
@@ -151,17 +170,6 @@
           "keepVisible": true
         },
         {
-          "id": "de-tre-sma-grisene",
-          "title": "De Tre Små Grisene",
-          "link": "spotify:track:16VQGCWwEwVAEoK2Qxzx7i",
-          "cover": {
-            "source": "custom",
-            "image": "covers/de-tre-sma-grisene.png"
-          },
-          "enabled": true,
-          "keepVisible": true
-        },
-        {
           "id": "folk-og-rovere-i-kardemomme-by",
           "title": "Folk Og Røvere I Kardemomme By",
           "link": "spotify:album:0M00EgdTpLLNU31w5sMo1S",
@@ -182,12 +190,32 @@
           "enabled": true
         },
         {
+          "id": "de-tre-sma-grisene",
+          "title": "De Tre Små Grisene",
+          "link": "spotify:track:16VQGCWwEwVAEoK2Qxzx7i",
+          "cover": {
+            "source": "custom",
+            "image": "covers/de-tre-sma-grisene.png"
+          },
+          "enabled": true
+        },
+        {
           "id": "eventyret-om-pannekake",
           "title": "Eventyret om Pannekake",
           "link": "spotify:track:0wdkbeNfFNzYQogOCdBRHj",
           "cover": {
             "source": "custom",
             "image": "covers/eventyret-om-pannekake.webp"
+          },
+          "enabled": true
+        },
+        {
+          "id": "track-0wyzke",
+          "title": "De Tre Bukkene Bruse",
+          "link": "spotify:track:0WyZKeu3ceZVzElZpeci0p",
+          "cover": {
+            "source": "custom",
+            "image": "covers/track-0wyzke-1796477400692.webp"
           },
           "enabled": true
         }
