@@ -115,7 +115,7 @@
     if (!e) return null;
     var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|episode|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
-    if (m && e.art) overrides["spotify:" + m[1] + ":" + m[2]] = e.art;
+    if (m && e.art) overrides["spotify:" + m[1] + ":" + m[2]] = CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.art;
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
   }
 
@@ -298,8 +298,11 @@
     if (!(await accessToken())) { $("loginbox").hidden = false; return; }
     if (location.hash === "#share") shareLink();
     wireControls(); showVol(); renderPlaceholders();
-    loaded = await Promise.all(CONFIG.SECTIONS.map(function (s) {
-      return loadItems(s.items).then(function (items) { return { icon: s.icon, items: items }; },
+    var content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
+    var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
+    loaded = await Promise.all(sections.map(function (s) {
+      var entries = (s.items || []).filter(function (i) { return i.enabled !== false; });
+      return loadItems(entries).then(function (items) { return { icon: s.icon, items: items }; },
         function (e) { fail(e); return { icon: s.icon, items: [] }; });
     }));
     renderShelves();
