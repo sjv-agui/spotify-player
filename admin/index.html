@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player · Parents</title>
+<link rel="stylesheet" href="admin.css?v=1">
+</head><body>
+<header>
+  <h1>Player <small>Parents</small></h1>
+  <span id="status">Loading…</span>
+  <span class="sp"></span>
+  <a id="preview" href="../?draft=1" target="_blank">Preview</a>
+  <button id="undo" class="ghost">Undo last publish</button>
+  <button id="discard" class="ghost" disabled>Discard</button>
+  <button id="publish" class="go" disabled>Publish ▶</button>
+</header>
+<div class="hint">Drag ⠿ to reorder or move between shelves · paste a Spotify link to add · click a title to rename · click a picture to change it</div>
+<main id="sheet"></main>
+<div id="pop" class="pop" hidden></div>
+<div id="modal" class="modal" hidden><div class="box"><div id="mbody"></div><div class="btns"><button id="mno" class="ghost">Cancel</button><button id="myes" class="go">OK</button></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="../config.js"></script>
+<script src="admin.js?v=1"></script>
+</body></html>

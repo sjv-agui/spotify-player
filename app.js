@@ -115,7 +115,7 @@
     if (!e) return null;
     var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|episode|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
-    if (m && e.cover && e.cover.source === "custom" && e.cover.image) overrides["spotify:" + m[1] + ":" + m[2]] = CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.cover.image;
+    if (m && e.cover && e.cover.source === "custom" && (e.cover.upload || e.cover.image)) overrides["spotify:" + m[1] + ":" + m[2]] = e.cover.upload || CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.cover.image;
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
   }
 
@@ -298,7 +298,9 @@
     if (!(await accessToken())) { $("loginbox").hidden = false; return; }
     if (location.hash === "#share") shareLink();
     wireControls(); showVol(); renderPlaceholders();
-    var content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
+    var content = null;
+    if (/[?&]draft=1/.test(location.search)) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }  // parent preview (admin server only)
+    if (!content) content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
     var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
     loaded = await Promise.all(sections.map(function (s) {
       var entries = (s.items || []).filter(function (i) { return i.enabled !== false; });
