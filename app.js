@@ -62,6 +62,10 @@
   var deviceId = null, activeUri = null, playing = false, vol = 30, loaded = [];
   var VMAX = CONFIG.VOLUME_MAX_PCT || 50;
   var overrides = {};
+  var keep = {};   // uri -> true: stays on the shelf after being picked (content.json "keepVisible")
+  var played = {}; // uri -> true: picked since the last reset; hidden from the shelves
+  try { played = JSON.parse(store.get("played") || "{}") || {}; } catch (e) { played = {}; }
+  function savePlayed() { store.set("played", JSON.stringify(played)); }
   var BADGE = { track: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v10.3A3.5 3.5 0 1 0 12 17.5V8h5V4z"/></svg>', album: "💿", playlist: "💿", show: "🎙", episode: "🎙" };
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
@@ -115,6 +119,7 @@
     if (!e) return null;
     var s = typeof e === "string" ? e : e.link;
     var m = /(?:spotify:|open\.spotify\.com\/(?:intl-[a-z]+\/)?)(album|show|episode|track|playlist)[:\/]([A-Za-z0-9]+)/.exec(s);
+    if (m && e.keepVisible) keep["spotify:" + m[1] + ":" + m[2]] = true;
     if (m && e.cover && e.cover.source === "custom" && (e.cover.upload || e.cover.image)) overrides["spotify:" + m[1] + ":" + m[2]] = e.cover.upload || CONFIG.CONTENT_URL.replace(/[^\/]*$/, "") + e.cover.image;
     return m ? { type: m[1], id: m[2], uri: "spotify:" + m[1] + ":" + m[2] } : null;
   }
@@ -156,7 +161,7 @@
     b.setAttribute("role", "button"); b.setAttribute("aria-label", t.name);
     b.style.backgroundImage = bg(artOf(t));
     b.innerHTML = '<span class="badge">' + (BADGE[t.type] || BADGE.track) + "</span>";
-    b.onclick = function () { choose(t); };
+    b.onclick = function () { choose(t, b); };
     return b;
   }
 
@@ -165,12 +170,42 @@
     var seed = todayKey() + Number(store.get(countKey()) || 0) * 104729;
     loaded.forEach(function (sec, si) {
       var sh = shelf(si, sec.icon);
-      dailyOrder(sec.items, seed + si * 7919).forEach(function (t) { sh.books.appendChild(makeBook(t)); });
+      dailyOrder(sec.items, seed + si * 7919).forEach(function (t) { if (!played[t.uri] || keep[t.uri]) sh.books.appendChild(makeBook(t)); });
       wall.appendChild(sh.el);
     });
     markActive();
-    var on = document.querySelector(".book.active");
-    if (on && on.scrollIntoView) on.scrollIntoView({ inline: "start", block: "nearest" });
+  }
+
+  // Everything that is not pinned has been picked: bring the whole list back.
+  function allPlayed() {
+    var n = 0;
+    for (var s = 0; s < loaded.length; s++) for (var i = 0; i < loaded[s].items.length; i++) {
+      var u = loaded[s].items[i].uri;
+      if (!keep[u]) { n++; if (!played[u]) return false; }
+    }
+    return n > 0;
+  }
+
+  // Card flies from the shelf to the record, then leaves the shelf (unless pinned).
+  function fly(el, t) {
+    var disc = $("disc").getBoundingClientRect(), r = el.getBoundingClientRect();
+    var pinned = !!keep[t.uri];
+    if (!pinned) { played[t.uri] = true; savePlayed(); }
+    var c = el.cloneNode(true);
+    c.classList.remove("active"); c.classList.add("fly");
+    c.style.left = r.left + "px"; c.style.top = r.top + "px"; c.style.width = r.width + "px"; c.style.height = r.height + "px";
+    document.body.appendChild(c);
+    if (!pinned) el.style.visibility = "hidden";
+    var dx = disc.left + disc.width / 2 - (r.left + r.width / 2), dy = disc.top + disc.height / 2 - (r.top + r.height / 2);
+    var tf = "translate(" + dx + "px," + dy + "px) scale(" + (disc.width * 0.62 / r.width) + ")";
+    c.getBoundingClientRect(); // commit start position before animating
+    c.style.webkitTransform = tf; c.style.transform = tf; c.style.opacity = "0";
+    setTimeout(function () {
+      if (c.parentNode) c.parentNode.removeChild(c);
+      if (pinned) return;
+      if (allPlayed()) { played = {}; savePlayed(); renderShelves(); }
+      else if (el.parentNode) el.parentNode.removeChild(el);
+    }, 650);
   }
 
   function markActive() {
@@ -187,8 +222,9 @@
     $("pp").innerHTML = isPlaying ? PAUSE : PLAY;
   }
 
-  async function choose(t) {
+  async function choose(t, el) {
     if (activeUri === t.uri) { toggle(); return; }
+    if (el) fly(el, t);
     activeUri = t.uri; markActive(); setRecord(artOf(t), true);
     try {
       var dev = await pickDevice();
@@ -246,7 +282,7 @@
     } catch (e) { if (quiet) console.error(e); else fail(e); }
   }
 
-  // ---- hold 5 seconds to reshuffle ----
+  // ---- hold 5 seconds to reshuffle and bring every card back ----
   function wireReset() {
     var btn = $("reset"), HOLD = 5000, t0 = 0, raf = 0, on = false;
     function ring(p) { btn.style.setProperty("--p", p * 100); }
@@ -256,7 +292,7 @@
       (function tick() {
         if (!on) return;
         var p = Math.min(1, (Date.now() - t0) / HOLD); ring(p);
-        if (p >= 1) { cancel(); store.set(countKey(), String(Number(store.get(countKey()) || 0) + 1)); renderShelves(); return; }
+        if (p >= 1) { cancel(); store.set(countKey(), String(Number(store.get(countKey()) || 0) + 1)); played = {}; savePlayed(); renderShelves(); return; }
         raf = requestAnimationFrame(tick);
       })();
     });
@@ -308,6 +344,7 @@
       return loadItems(entries).then(function (items) { return { icon: s.icon, items: items }; },
         function (e) { fail(e); return { icon: s.icon, items: [] }; });
     }));
+    if (allPlayed()) { played = {}; savePlayed(); }
     renderShelves();
     sync();
     setInterval(sync, 5000);

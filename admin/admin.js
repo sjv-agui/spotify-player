@@ -18,7 +18,7 @@
   function uniqueId(base) { var ids = {}; allItems(draft).concat(draft.sections).forEach(function (i) { ids[i.id] = 1; }); var id = base, n = 2; while (ids[id]) id = base + "-" + n++; return id; }
 
   // ---- diff vs live ----
-  function sig(i) { return JSON.stringify([i.title, i.link, i.enabled, i.cover.source, i.cover.image, !!i.cover.upload]); }
+  function sig(i) { return JSON.stringify([i.title, i.link, i.enabled, !!i.keepVisible, i.cover.source, i.cover.image, !!i.cover.upload]); }
   function diff() {
     var a = {}, b = {}, d = { added: [], removed: [], edited: [], moved: [], reordered: [] };
     live.sections.forEach(function (s) { s.items.forEach(function (i) { a[i.id] = { s: s.id, i: i }; }); });
@@ -54,6 +54,7 @@
             '<button class="cov' + (custom ? " custom" : "") + '" data-act="cover" style="' + (t ? "background-image:url('" + esc(t) + "')" : "") + '">' + (t ? "" : ICON[p ? p.type : "track"]) + "</button>" +
             '<input class="t" data-f="title" value="' + esc(i.title) + '" aria-label="Title">' +
             '<input class="l" data-f="link" value="' + esc(i.link) + '" aria-label="Spotify link">' +
+            '<button class="ib pin' + (i.keepVisible ? " on" : "") + '" data-act="pin" title="Stay on the shelf after it is picked">📌</button>' +
             '<button class="ib eye" data-act="eye" title="Show / hide">' + (i.enabled === false ? "🚫" : "👁") + "</button>" +
             '<button class="ib del" data-act="del" title="Delete">✕</button></div>';
         }).join("") +
@@ -117,6 +118,7 @@
   function onClick(e) {
     var b = e.target.closest("[data-act]"); if (!b) { hidePop(); return; }
     var row = b.closest(".row"), item = find(row.dataset.id);
+    if (b.dataset.act === "pin") { item.keepVisible = !item.keepVisible; if (!item.keepVisible) delete item.keepVisible; changed(); }
     if (b.dataset.act === "eye") { item.enabled = item.enabled === false; changed(); }
     if (b.dataset.act === "del") {
       var s = draft.sections.filter(function (x) { return x.items.indexOf(item) > -1; })[0], idx = s.items.indexOf(item);
