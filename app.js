@@ -140,9 +140,9 @@
     return { el: sh, books: books };
   }
 
-  function renderPlaceholders() {
+  function renderPlaceholders(sections) {
     var wall = $("wall"); wall.innerHTML = "";
-    CONFIG.SECTIONS.forEach(function (s, si) {
+    sections.forEach(function (s, si) {
       var sh = shelf(si, s.icon);
       for (var i = 0; i < 4; i++) { var b = document.createElement("div"); b.className = "book ph"; sh.books.appendChild(b); }
       wall.appendChild(sh.el);
@@ -297,11 +297,12 @@
     }
     if (!(await accessToken())) { $("loginbox").hidden = false; return; }
     if (location.hash === "#share") shareLink();
-    wireControls(); showVol(); renderPlaceholders();
+    wireControls(); showVol();
     var content = null;
     if (/[?&]draft=1/.test(location.search)) { try { content = await (await fetch("/api/draft")).json(); } catch (e) {} }  // parent preview (admin server only)
     if (!content) content = await (await fetch(CONFIG.CONTENT_URL, { cache: "no-cache" })).json();
     var sections = (content.sections || []).filter(function (s) { return s.enabled !== false; });
+    renderPlaceholders(sections);
     loaded = await Promise.all(sections.map(function (s) {
       var entries = (s.items || []).filter(function (i) { return i.enabled !== false; });
       return loadItems(entries).then(function (items) { return { icon: s.icon, items: items }; },
