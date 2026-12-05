@@ -8,6 +8,17 @@
       "enabled": true,
       "items": [
         {
+          "id": "barnes-julesanger",
+          "title": "Barnes Julesanger",
+          "link": "spotify:playlist:4G15fCEgq6QsQy2XxxuqtT",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true,
+          "keepVisible": true
+        },
+        {
           "id": "fantus-musikantus",
           "title": "Fantus Musikantus",
           "link": "spotify:album:5hAzyMtkGt0tVJakWywJfC",
@@ -16,6 +27,17 @@
             "image": null
           },
           "enabled": true
+        },
+        {
+          "id": "sing",
+          "title": "Sing",
+          "link": "spotify:album:6NZyVOko5Xp9bJbQuRhBfP",
+          "cover": {
+            "source": "spotify",
+            "image": null
+          },
+          "enabled": true,
+          "keepVisible": true
         },
         {
           "id": "er-det-morgen-na",
@@ -45,7 +67,8 @@
             "source": "spotify",
             "image": null
           },
-          "enabled": true
+          "enabled": true,
+          "keepVisible": true
         },
         {
           "id": "mga-awiting-pambata-vol-1",
@@ -55,17 +78,8 @@
             "source": "spotify",
             "image": null
           },
-          "enabled": true
-        },
-        {
-          "id": "sing",
-          "title": "Sing",
-          "link": "spotify:album:6NZyVOko5Xp9bJbQuRhBfP",
-          "cover": {
-            "source": "spotify",
-            "image": null
-          },
-          "enabled": true
+          "enabled": true,
+          "keepVisible": true
         },
         {
           "id": "fantorangen-s-sanger",
@@ -108,16 +122,6 @@
           "enabled": true
         },
         {
-          "id": "barnes-julesanger",
-          "title": "Barnes Julesanger",
-          "link": "spotify:playlist:4G15fCEgq6QsQy2XxxuqtT",
-          "cover": {
-            "source": "spotify",
-            "image": null
-          },
-          "enabled": true
-        },
-        {
           "id": "borste-dansk",
           "title": "Børste (Dansk)",
           "link": "spotify:playlist:4u8BmY61GuVfPDNPNgphqW",
@@ -143,7 +147,19 @@
             "source": "spotify",
             "image": null
           },
-          "enabled": true
+          "enabled": true,
+          "keepVisible": true
+        },
+        {
+          "id": "de-tre-sma-grisene",
+          "title": "De Tre Små Grisene",
+          "link": "spotify:track:16VQGCWwEwVAEoK2Qxzx7i",
+          "cover": {
+            "source": "custom",
+            "image": "covers/de-tre-sma-grisene.png"
+          },
+          "enabled": true,
+          "keepVisible": true
         },
         {
           "id": "folk-og-rovere-i-kardemomme-by",
@@ -162,16 +178,6 @@
           "cover": {
             "source": "spotify",
             "image": null
-          },
-          "enabled": true
-        },
-        {
-          "id": "de-tre-sma-grisene",
-          "title": "De Tre Små Grisene",
-          "link": "spotify:track:16VQGCWwEwVAEoK2Qxzx7i",
-          "cover": {
-            "source": "custom",
-            "image": "covers/de-tre-sma-grisene.png"
           },
           "enabled": true
         },
