@@ -21,6 +21,7 @@ Everything an admin UI manages. The app only reads this folder.
           "cover": {            // which picture the card shows
             "source": "spotify",  // "spotify" = Spotify's cover, "custom" = your image
             "image": null },      // for "custom": "covers/file.png" (kept when switching back)
+          "keepVisible": false,   // optional; true = stays on the shelf after being picked
           "enabled": true } ] } ] }
 ```
 
